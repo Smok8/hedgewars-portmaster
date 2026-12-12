@@ -1,0 +1,70 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -19,6 +19,7 @@
+ 
+ #possible cmake configuration
+ option(NOSERVER "Disable gameServer build (off)" OFF)
++option(NOFRONTEND "Disable Qt frontend build (off)" OFF)
+ if(NOT WIN32)
+     option(NOPNG "Disable screenshoot compression (off)" OFF)
+ endif()
+@@ -269,9 +270,11 @@
+ if(ANDROID)
+     add_subdirectory(project_files/Android-build)
+ else(ANDROID)
+-    #skip frontend for javascript
++    #skip frontend for javascript / engine-only PortMaster build
+     if(NOT BUILD_ENGINE_JS)
+-        add_subdirectory(QTfrontend)
++        if(NOT NOFRONTEND)
++            add_subdirectory(QTfrontend)
++        endif()
+         add_subdirectory(share)
+     endif()
+ 
+--- a/share/hedgewars/Data/Locale/CMakeLists.txt
++++ b/share/hedgewars/Data/Locale/CMakeLists.txt
+@@ -1,4 +1,6 @@
+-find_package(Qt5 COMPONENTS LinguistTools)
++if(NOT NOFRONTEND)
++    find_package(Qt5 COMPONENTS LinguistTools)
++endif()
+ 
+ file(GLOB txttrans2 ??.txt)
+ file(GLOB txttrans5 ?????.txt)
+@@ -8,12 +10,14 @@
+ file(GLOB campaignfiles campaigns_*.txt)
+ file(GLOB tipfiles tips_*.xml)
+ 
+-QT5_ADD_TRANSLATION(QM ${tsfiles})
++if(NOT NOFRONTEND)
++    QT5_ADD_TRANSLATION(QM ${tsfiles})
+ 
+-add_custom_target (release-translation ALL
+-        DEPENDS ${QM}
+-        COMMENT "Compiling ts files"
+-)
++    add_custom_target (release-translation ALL
++            DEPENDS ${QM}
++            COMMENT "Compiling ts files"
++    )
++endif()
+ 
+ install(FILES
+     ${txttrans2}
+@@ -25,4 +29,3 @@
+     ${tipfiles}
+     DESTINATION ${SHAREPATH}Data/Locale
+ )
+-
+--- a/misc/liblua/CMakeLists.txt
++++ b/misc/liblua/CMakeLists.txt
+@@ -18,7 +18,7 @@
+ install(TARGETS lua RUNTIME DESTINATION ${target_binary_install_dir}
+                     LIBRARY DESTINATION ${target_library_install_dir}
+                     ARCHIVE DESTINATION ${target_library_install_dir})
+-get_target_property(lua_fullpath lua LOCATION)
++set(lua_fullpath "${LIBRARY_OUTPUT_PATH}/${CMAKE_SHARED_LIBRARY_PREFIX}${lua_output_name}${CMAKE_SHARED_LIBRARY_SUFFIX}")
+ 
+ set(LUA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR} CACHE STRING "Lua include dir" FORCE)
+ set(LUA_LIBRARY ${lua_fullpath} CACHE STRING "Lua library" FORCE)

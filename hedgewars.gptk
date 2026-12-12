@@ -1,0 +1,55 @@
+# Hedgewars gamepad mapping for gptokeyb (PortMaster, by Smok)
+#
+# The engine's native joystick binds (j0b0 etc.) are left unbound on
+# purpose: everything goes through gptokeyb as keyboard/mouse, which is
+# the input the engine is designed for, and the weapon menu stays fully
+# navigable with the pad alone.
+#
+# Button names below are the labels printed on the RG40XX (Nintendo
+# style: B south, A east, Y west, X north). gptokeyb names buttons by
+# position (a = south, b = east, x = west, y = north), hence the
+# crossed-looking assignments at the bottom.
+#
+#   D-pad / left stick   walk + aim angle (arrow keys)
+#   B                    long jump (Enter)
+#   A                    high jump (Backspace); twice = back jump
+#   Y (hold)             fire / charge power (Space)
+#   X                    weapon menu (right mouse button)
+#   Right stick          cursor / camera (mouse)
+#   RT                   click: pick weapon in menu, set target (left mouse)
+#   LT (hold)            precise aim (left Shift)
+#   L1                   cycle weapon timer (N)
+#   R1                   switch hedgehog (Tab)
+#   L3                   pause (P)
+#   R3                   find hedgehog / autocam (H)
+#   Select               gear info (O)
+#   Start                quit menu (Esc)
+#
+# Tune cursor speed with mouse_scale (smaller = faster) if needed.
+back = o
+start = esc
+a = enter
+b = backspace
+x = space
+y = mouse_right
+l1 = n
+l2 = leftshift
+r1 = tab
+r2 = mouse_left
+l3 = p
+r3 = h
+up = up
+down = down
+left = left
+right = right
+left_analog_up = up
+left_analog_down = down
+left_analog_left = left
+left_analog_right = right
+right_analog_up = mouse_movement_up
+right_analog_down = mouse_movement_down
+right_analog_left = mouse_movement_left
+right_analog_right = mouse_movement_right
+deadzone_triggers = 3000
+mouse_scale = 2560
+mouse_delay = 10

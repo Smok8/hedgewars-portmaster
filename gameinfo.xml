@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./Hedgewars.sh</path>
+    <name>Hedgewars</name>
+    <desc>Hedgewars is a free, open-source turn-based artillery game with armed hedgehogs. Test build for PortMaster: preset player-vs-AI match injected by a minimal IPC driver instead of the Qt frontend, Spanish interface and voices, gamepad controls.</desc>
+    <releasedate>20261212T000000</releasedate>
+    <developer>Hedgewars Team</developer>
+    <publisher>Hedgewars Team</publisher>
+    <genre>Strategy Artillery</genre>
+    <image>./hedgewars/cover.png</image>
+  </game>
+</gameList>
