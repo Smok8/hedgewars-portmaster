@@ -1,0 +1,4 @@
+*.py linguist-language=Python
+*.sh linguist-language=Shell
+*.md linguist-documentation
+*.patch linguist-language=Diff
