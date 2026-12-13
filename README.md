@@ -5,6 +5,10 @@ portátiles (H700 y similares). Hedgewars es un juego libre de artillería por
 turnos estilo Worms, pero con erizos armados hasta los dientes: bazucas,
 granadas, dinamita y venganza por turnos.
 
+![Hedgewars en juego](https://www.fosslinux.com/wp-content/uploads/2020/08/9.-HedgeWars.png)
+
+*Captura de Hedgewars en partida (vía [FOSS Linux](https://www.fosslinux.com/42699/best-linux-games-2020-edition.htm)).*
+
 > ⚠️ **Estado: experimental / POC.** Funciona y se juega, pero no es el
 > Hedgewars completo de escritorio. Se comparte para probarlo entre todos,
 > no como versión final.
