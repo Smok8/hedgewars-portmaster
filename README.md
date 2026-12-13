@@ -13,7 +13,7 @@ granadas, dinamita y venganza por turnos.
 > Hedgewars completo de escritorio. Se comparte para probarlo entre todos,
 > no como versión final.
 
-## Cómo está hecho
+## 🛠️ Cómo está hecho
 
 El Hedgewars de escritorio usa un frontend Qt pensado para ratón y
 1024×768, que no encaja en una portátil con mando a 640×480. Este port lo
@@ -31,7 +31,7 @@ salta por completo:
 El detalle completo de compilación está en [BUILD.md](BUILD.md) y el parche
 del motor en [patches/](patches/).
 
-## Qué trae la v3.1
+## ✨ Qué trae la v3.1
 
 - Menú propio pensado para mando, estilo oficial simplificado
 - Partida rápida contra la IA
@@ -44,7 +44,7 @@ del motor en [patches/](patches/).
 - Ajustes guardados automáticamente; nombres de equipo editables en
   `partida.cfg`
 
-## Controles
+## 🎮 Controles
 
 - Menú: cruceta elegir, **A** confirmar, **B** volver, Start/Select salir
 - Cruceta / stick izquierdo: andar y ángulo de tiro
@@ -56,7 +56,7 @@ del motor en [patches/](patches/).
 - R1: cambiar de erizo · L3: pausa · R3: buscar erizo
 - Select: información del equipo · Start: menú de salida
 
-## Instalación
+## 📦 Instalación
 
 1. Descarga `hedgewars-portmaster-v3.1.zip` de la release.
 2. Cópialo sin descomprimir a `/userdata/roms/ports/autoinstall/`
@@ -71,7 +71,7 @@ Huellas del paquete v3.1:
 - MD5: `d4de3719010a505811925e72315d0952`
 - SHA-256: `dc07ceeb5cd3ed1ff37e68f00c2a5f5da0fab8ea12eb4247b6d6b72e03c58b7f`
 
-## Limitaciones
+## ⚠️ Limitaciones
 
 - Sin frontend Qt de escritorio: el menú es propio y simplificado
 - Sin online ni lobby/chat, sin campaña ni misiones en esta versión
@@ -83,7 +83,7 @@ Huellas del paquete v3.1:
 Si lo pruebas, cuenta en qué consola y firmware, y si algo falla manda el
 `log.txt` de la carpeta del port.
 
-## Contenido de este repo
+## 📁 Contenido de este repo
 
 - `menu.py` / `driver.py` — menú y driver IPC propios
 - `Hedgewars.sh` / `hedgewars.gptk` — lanzador y mapeo de mando
@@ -96,7 +96,7 @@ Si lo pruebas, cuenta en qué consola y firmware, y si algo falla manda el
 Los datos del juego y los binarios no van en el repo; van en el zip de la
 release.
 
-## Licencia y créditos
+## 📜 Licencia y créditos
 
 Hedgewars es software libre: código GPL-2.0, imágenes y sonidos GFDL.
 Port de aprendizaje de **Smok**, sin afiliación con el proyecto oficial.
