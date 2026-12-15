@@ -1,10 +1,13 @@
-# Hedgewars para PortMaster — cómo se hizo (build de validación)
+# Hedgewars para PortMaster — diario técnico de build
 
-Port de aprendizaje de Smok. Objetivo del hito: comprobar en la RG40XX H
-(H700, Mali-G31, 1 GB RAM, 640×480, Knulli) que el motor de Hedgewars
-arranca con gl4es, que una partida jugador-contra-IA inyectada por IPC se
-juega con el mando, que el texto se lee a 640×480 y que la RAM aguanta.
-**Sin confirmar todavía en hardware.**
+Port experimental de aprendizaje de Smok. Diario cronológico: empieza
+como build de validación (comprobar en la RG40XX H —H700, Mali-G31,
+1 GB RAM, 640×480, Knulli— que el motor arranca con gl4es, que una
+partida inyectada por IPC se juega con el mando y que el texto se lee a
+640×480) y sigue versión a versión hasta la v3.2 confirmada en
+hardware. La versión ordenada y reproducible es `COMO-SE-HIZO.md`; las
+secciones marcadas como históricas conservan los pendientes de su
+momento, ya resueltos después.
 
 ## Decisión de arquitectura: sin frontend Qt
 
@@ -173,9 +176,12 @@ entrada para la que el motor está diseñado, y los binds nativos quedan sin
 asignar para que no haya doble entrada:
 
 - Cruceta / stick izquierdo: andar y ángulo (flechas).
-- A: salto largo (Enter). B: salto alto (Backspace; dos veces, hacia atrás).
-- X mantenido: disparar/cargar potencia (Space).
-- Y: menú de armas (botón derecho). Stick derecho: cursor/cámara.
+- B (rótulo Nintendo): salto largo (Enter). A: salto alto (Backspace;
+  dos veces, hacia atrás). Ojo: gptokeyb nombra por posición y la RG40XX
+  rotula al estilo Nintendo; el `.gptk` va comentado línea a línea y en
+  el menú A confirma / B vuelve (ver secciones v3.1/v3.2).
+- Y mantenido: disparar/cargar potencia (Space).
+- X: menú de armas (botón derecho). Stick derecho: cursor/cámara.
   RT: clic para elegir arma o marcar objetivo (botón izquierdo).
 - LT mantenido: apuntado preciso (Shift). L1: temporizador (N).
   R1: cambiar de erizo (Tab). L3: pausa (P). R3: buscar erizo (H).
@@ -189,10 +195,9 @@ DejaVuSans-Bold), idiomas distintos de español/inglés (el motor carga
 `en.txt` y luego `es.txt`), y los `CMakeLists.txt` de build. Quedan
 ~164 MB de datos (la música son 84 MB y se conserva entera para validar
 audio). Portada hecha con arte oficial (mapa Castle + sprite de erizo);
-`screenshot.png` es provisional, vista previa de mapa oficial, pendiente
-de captura real.
+`screenshot.png` es vista previa de mapa oficial a 640×480.
 
-## Riesgos conocidos
+## Riesgos conocidos (histórico, build de validación)
 
 1. **Legibilidad a 640×480**: la mínima oficial es 1024×768. Es el riesgo
    principal del hito. En la consola 16:9 se puede subir la resolución en
@@ -208,7 +213,7 @@ de captura real.
 5. Nombre de tecla `enter` en gptokeyb para el salto largo: si A no
    saltara, probar `return` en `hedgewars.gptk`.
 
-## Qué tiene que probar Smok
+## Qué tenía que probar Smok (histórico, ya probado)
 
 1. Instalar el zip por autoinstall y lanzar Hedgewars desde Ports.
 2. ¿Entra en la partida? ¿Se lee el texto a 640×480 (nombres, salud,
@@ -229,8 +234,8 @@ del driver y del motor, RAM libre).
 - `bash -n` del lanzador y `py_compile` del driver.
 - Paquete: entradas, `testzip`, tamaño y SHA-256 al final del proceso;
   sin «Smok» en README/port.json/launcher/gameinfo (porter: Smok).
-- Pendiente de hardware: todo lo demás. Esto es una build de validación,
-  no una versión confirmada.
+- Pendiente entonces de hardware: todo lo demás. Era una build de
+  validación; la confirmación llegó con v2/v3 y la v3.2 (abajo).
 
 ## Crash v1 en hardware y corrección v2 (2026-12-12)
 
@@ -455,3 +460,27 @@ X menú de armas. Paquete `hedgewars-portmaster-v3.1.zip` desde el
 contenido v3, método determinista, `version: 7` en port.json para
 que PortMaster lo acepte sobre v3 y sobre una posible parcial de v6.
 Post de Telegram en `post-telegram.md`.
+
+
+## v3.2 (autoinstall: port.json version es el esquema, máximo 4)
+
+Causa raíz del FAILURE de autoinstall (v3.1/v5/v6): `version` en
+`port.json` es la versión del esquema de PortMaster (máximo 4), no la
+del paquete; subirla por paquete hace que PortMaster lo rechace sin
+extraer nada. Correlación perfecta: v3 (version 3) instaló; v3.1 (7),
+v5 (5), v6 (6) fallaron. Regla: `version: 4` fijo siempre; la versión
+del paquete va en el nombre del zip.
+
+`hedgewars-portmaster-v3.2.zip` = contenido exacto de v3.1 con solo
+`port.json` version 7→4, empaquetado determinista, 3.390 entradas,
+169.497.735 bytes, MD5 `795b53ec4932cab1275b494802afa912`,
+SHA-256 `e35818bb9eef425601c7e0097f74585312518ad98b8061dac7143fef592e4597`.
+Nombre v3.2 para no confundir con la v3.1 rota. Confirmado en hardware:
+la v3.2 autoinstala bien y es la versión que se comparte (release v3.2
+con este zip; notas en `RELEASE-v3.2.md`).
+
+Estado que queda: experimental/POC confirmado en RG40XX H/Knulli (menú
+propio, IA, hotseat, configuración, revancha, español upstream); sin
+online ni lobby/chat (viven en el frontend Qt y su servidor), sin
+campaña ni editor en esta versión; la v5 completa quedó aparcada sin
+probar entera en hardware. Otros dispositivos y firmwares sin probar.
