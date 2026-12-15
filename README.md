@@ -31,7 +31,7 @@ salta por completo:
 El detalle completo de compilación está en [BUILD.md](BUILD.md) y el parche
 del motor en [patches/](patches/).
 
-## ✨ Qué trae la v3.1
+## ✨ Qué trae la v3.2
 
 - Menú propio pensado para mando, estilo oficial simplificado
 - Partida rápida contra la IA
@@ -58,7 +58,7 @@ del motor en [patches/](patches/).
 
 ## 📦 Instalación
 
-1. Descarga `hedgewars-portmaster-v3.1.zip` de la release.
+1. Descarga `hedgewars-portmaster-v3.2.zip` de la release.
 2. Cópialo sin descomprimir a `/userdata/roms/ports/autoinstall/`
 3. Abre PortMaster para que lo instale.
 4. Lanza Hedgewars desde la sección Ports.
@@ -66,10 +66,10 @@ del motor en [patches/](patches/).
 Necesita unos 180 MB libres, dos sticks analógicos y python3 en el firmware
 (Knulli lo trae).
 
-Huellas del paquete v3.1:
+Huellas del paquete v3.2:
 
-- MD5: `d4de3719010a505811925e72315d0952`
-- SHA-256: `dc07ceeb5cd3ed1ff37e68f00c2a5f5da0fab8ea12eb4247b6d6b72e03c58b7f`
+- MD5: `795b53ec4932cab1275b494802afa912`
+- SHA-256: `e35818bb9eef425601c7e0097f74585312518ad98b8061dac7143fef592e4597`
 
 ## ⚠️ Limitaciones
 
