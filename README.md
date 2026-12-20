@@ -1,5 +1,10 @@
 # 🦔 Hedgewars para PortMaster (experimental)
 
+📸 **Capturas del port (640×480):**
+
+![Portada](screenshots/cover.png)
+![En juego](screenshots/screenshot.png)
+
 Port de [Hedgewars](https://hedgewars.org) a PortMaster para consolas
 Linux portátiles (H700 y similares), probado en una **Anbernic
 RG40XX H** (Mali-G31, 1 GB RAM, 640×480, Knulli). Hedgewars es un
